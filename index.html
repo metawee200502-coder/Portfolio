@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio ของเมธาวี ไหมทอง นักศึกษา IT มหาวิทยาลัยเทคโนโลยีสุรนารี ผู้สมัครตำแหน่ง Web Developer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Itim&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Itim&family=Mitr:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* ---------- Design tokens ---------- */
 :root{
@@ -110,7 +110,7 @@ h2{font-weight:600;font-size:clamp(34px,6vw,60px);line-height:1.15;letter-spacin
 .pgrid{display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:clamp(30px,6vw,76px);align-items:start}
 .lanyard{position:relative;display:grid;justify-items:center;perspective:1100px;padding-top:62px}
 .lanyard::before{content:"";position:absolute;left:calc(50% - 14px);transform-origin:50% 0;transform:rotate(var(--sa,0deg)) scaleY(var(--sl,1));top:calc(-1 * clamp(64px,10vw,116px));height:calc(clamp(64px,10vw,116px) + 66px);width:28px;background:repeating-linear-gradient(135deg,#FFB3D1 0 11px,#BDE8FF 11px 22px);border:2.5px solid var(--line);border-top:0}
-.card3d{position:relative;width:min(320px,100%);aspect-ratio:320/478;transform-style:preserve-3d;transform-origin:50% 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.card3d{position:relative;width:min(320px,100%);aspect-ratio:320/478;transform-style:preserve-3d;transform-origin:50% 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
 .card3d:active{cursor:grabbing}
 .card3d img{pointer-events:none;-webkit-user-drag:none}
 #profile.lift{z-index:6}
@@ -318,6 +318,223 @@ body.dev #insp{display:block}
 @media print{
   #walk,#lamp,#dock,#insp,#loader,#toast,#tabs,.hidden-bug{display:none!important}
 }
+
+/* ==========================================================
+   Career File: folders + lanyard badge + paper texture
+   ========================================================== */
+:root{
+  --ink:#26243A; --soft:#514D6B; --paper:#FFFDF6; --line:#26243A;
+  --cream:#FFFAEB; --sky:#DCEFFC; --peach:#9AD3F7; --mint:#F9B0A1; --butter:#DDE993; --pinkpage:#F4E7D1; --night:#BAC2F8;
+  --folder:#6EC1F3; --folderback:#3F9FE0; --tang:#FF9A73; --rose:#FFC2D6; --gold:#FFDB70; --dark:#2C2A3E;
+  --termme:#B3206B; --termtext:#26243A; --term:#FFFDF6;
+  --head:"Bricolage Grotesque","Mitr","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#F6F2FF; --soft:#CFCAE8; --paper:#2E2B45; --line:#0F0E1C;
+  --cream:#1C1A2E; --sky:#2B3C5C; --peach:#1E4A6E; --mint:#6B3340; --butter:#4A5226; --pinkpage:#4A3D2E; --night:#353A78;
+  --folder:#2B6FA3; --folderback:#1E5280; --dark:#0F0E1C; --term:#0F0E1C; --termtext:#D8FFEE; --termme:#FFD86E;
+}}
+:root[data-theme="dark"]{
+  --ink:#F6F2FF; --soft:#CFCAE8; --paper:#2E2B45; --line:#0F0E1C;
+  --cream:#1C1A2E; --sky:#2B3C5C; --peach:#1E4A6E; --mint:#6B3340; --butter:#4A5226; --pinkpage:#4A3D2E; --night:#353A78;
+  --folder:#2B6FA3; --folderback:#1E5280; --dark:#0F0E1C; --term:#0F0E1C; --termtext:#D8FFEE; --termme:#FFD86E;
+}
+body{background:var(--cream) var(--grain)}
+body::before{background:var(--cream)}
+#loader{background:var(--folder)}
+h2{font-family:var(--head);font-weight:800;letter-spacing:-.03em}
+
+/* Checker track for the walking mascot */
+html{scroll-padding-top:calc(var(--top) + 152px)}
+#walk{height:92px;background:var(--cream) var(--grain);border-bottom:2.5px solid var(--line)}
+#walk::after{top:32px;height:14px;border:0;border-top:2px solid var(--line);border-bottom:2px solid var(--line);background:conic-gradient(#DDE993 25%,#FFFDF6 0 50%,#DDE993 0 75%,#FFFDF6 0) 0 0/20px 20px}
+#walker{top:-4px}
+
+/* File tab navigation */
+#tabs{top:calc(var(--top) + 46px);align-items:flex-start}
+.tablist{padding:0 4px;gap:3px;background:none;border:0;border-radius:0;align-items:flex-start}
+.tablist a{min-height:38px;padding:0 16px;border:2.5px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:var(--paper)}
+.tablist a[data-id=profile]{background:var(--peach)}.tablist a[data-id=projects]{background:var(--mint)}.tablist a[data-id=skills]{background:var(--butter)}.tablist a[data-id=certificates]{background:var(--pinkpage)}.tablist a[data-id=contact]{background:var(--night)}
+.tablist a:hover{background:var(--gold);color:#26243A}
+.tablist a.on{background:var(--dark);color:#FFFDF6;min-height:44px}
+#langbtn{min-height:42px;border-top:0;border-radius:0 0 14px 14px;background:var(--gold)}
+
+/* Hero: oversized wordmark and open folder */
+#hero{display:block;min-height:0;padding-top:calc(var(--top) + 112px);padding-bottom:150px}
+.word{font-family:var(--head);font-weight:800;font-size:min(20.5vw,248px);line-height:.86;letter-spacing:-.055em;text-align:center;color:var(--ink);user-select:none;white-space:nowrap}
+.ready .word{animation:rise .7s cubic-bezier(.2,1.2,.4,1) backwards}
+@keyframes rise{from{transform:translateY(34px);opacity:0}}
+.scene{position:relative;display:flex;justify-content:center;margin-top:calc(min(20.5vw,248px) * -.2)}
+.folder{position:relative;width:min(650px,100%);padding-top:44px}
+.fback{position:absolute;inset:0 0 18px;background:var(--folderback);border:3px solid var(--line);border-radius:20px}
+.fback::before{content:"";position:absolute;left:-3px;top:-34px;width:42%;height:38px;background:var(--folderback);border:3px solid var(--line);border-bottom:0;border-radius:18px 40px 0 0/18px 38px 0 0}
+.fpaper{position:relative;margin:0 5% -46px;padding:20px 12px 62px;background:var(--paper) var(--grain);border:3px solid var(--line);border-radius:12px 12px 0 0;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.folder:hover .fpaper{transform:translateY(-16px)}
+.keys{--k:clamp(26px,calc((100vw - 118px)/11.4),48px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px}
+.ready .key{animation-delay:calc(var(--i) * 45ms + .3s)}
+.ffront{position:relative;padding:clamp(22px,4vw,36px);background:var(--folder) var(--grain);border:3px solid var(--line);border-radius:20px;box-shadow:0 9px 0 var(--line)}
+.script{font-family:"Pinyon Script","Mitr",cursive;font-size:clamp(40px,7vw,66px);line-height:1.05;color:var(--ink);padding-right:96px}
+.ffront h1{font-size:clamp(23px,3.2vw,31px);font-weight:500;line-height:1.3;margin-top:6px}
+.ffront #hrole{font-weight:500;font-size:clamp(17px,2vw,20px);margin-top:0}
+.ffront #hsub{margin-top:12px;font-size:16.5px;line-height:1.65;color:var(--ink)}
+.ffront .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.bigbug{position:absolute;right:16px;top:-58px;width:clamp(96px,13vw,128px);z-index:3}
+.tcard{position:absolute;z-index:4;background:var(--dark);color:#FFFDF6;border:3px solid var(--line);border-radius:20px;padding:15px 20px;font-size:15.5px;line-height:1.5;box-shadow:0 7px 0 #0005}
+.tcard b{display:block;font-weight:500;font-size:19px}
+.tcard span{color:#CFCAE8}
+.t1{left:0;top:42%;transform:rotate(7deg);width:206px}
+.t2{right:0;bottom:12%;transform:rotate(-6deg);width:226px}
+.t2 li{position:relative;padding:3px 0 3px 25px}
+.t2 li::before{content:"";position:absolute;left:3px;top:.55em;width:9px;height:14px;border:solid #DDE993;border-width:0 3px 3px 0;transform:rotate(40deg)}
+
+/* Stacked folders */
+.band{margin-top:-20px;padding-top:0;border-top:3px solid var(--line);border-radius:22px 22px 0 0;background-image:var(--grain)}
+.band .wrap.strip{display:flex;justify-content:space-between;gap:12px;padding-top:13px;padding-bottom:11px;margin-bottom:clamp(38px,6vw,68px);font-size:13px;font-weight:400;letter-spacing:.04em;border-bottom:2px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.ftab{position:absolute;top:-45px;height:45px;min-width:172px;display:flex;align-items:center;padding:0 54px 0 24px;background:inherit;border:3px solid var(--line);border-bottom:0;border-radius:18px 48px 0 0/18px 44px 0 0;text-decoration:none;font-weight:500;font-size:15.5px;white-space:nowrap;z-index:2}
+.ftab::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;background:inherit}
+#profile .ftab{left:clamp(14px,5vw,64px)}#projects .ftab{left:clamp(90px,24vw,300px)}#skills .ftab{right:clamp(14px,8vw,110px)}#certificates .ftab{left:clamp(40px,14vw,190px)}#contact .ftab{right:clamp(30px,22vw,300px)}
+#profile{background-color:var(--peach)}#projects{background-color:var(--mint)}#skills{background-color:var(--butter)}#certificates{background-color:var(--pinkpage)}
+#contact{background-color:var(--night);color:var(--ink)}
+footer{background:var(--night)}
+
+/* Lanyard badge */
+.pgrid{grid-template-columns:minmax(290px,340px) minmax(0,1fr)}
+.lanyard::before{background:repeating-linear-gradient(0deg,#DDE993 0 14px,#FFFDF6 14px 28px)}
+.card3d::before{content:"";position:absolute;left:calc(50% - 15px);top:-30px;width:30px;height:48px;border:6px solid #4B4963;border-radius:15px;z-index:3}
+.face{border-radius:24px}
+.face::after{display:none}
+.face.front *{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card3d.showback .face.front,.card3d:not(.showback) .face.back{visibility:hidden}
+.face.front{display:flex;flex-direction:column;padding:32px 20px 13px;background:var(--paper) var(--grain)}
+.face.front::before{content:"";position:absolute;left:calc(50% - 30px);top:11px;width:60px;height:12px;border-radius:7px;background:var(--peach);border:2.5px solid var(--line)}
+.photoframe{position:relative;flex:1;min-height:0;padding:9px;background:#AEB7F5;border-radius:10px}
+.photoframe::after{content:"";position:absolute;left:9px;right:9px;bottom:0;height:13px;background:conic-gradient(#DDE993 25%,#fff 0 50%,#DDE993 0 75%,#fff 0) 0 0/13px 13px}
+.face .photoframe img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;border-radius:4px}
+.hello{position:absolute;right:13px;top:44px;z-index:2;padding:3px 13px;background:#FFD9E4;color:#26243A;border:2.5px solid #26243A;border-radius:18px 18px 18px 4px;font-family:var(--head);font-weight:800;font-size:18px;box-shadow:3px 3px 0 #26243A;rotate:5deg}
+.face .tag{margin:-13px auto 0;position:relative;z-index:2;padding:1px 15px;background:var(--paper);border:2.5px solid var(--line);border-radius:999px;text-align:center}
+.face .tag b{font-size:16.5px;font-weight:500}
+.idf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:9px 0 0;border-top:2px dashed color-mix(in srgb,var(--ink) 40%,transparent);padding-top:7px}
+.idf dt{font-family:var(--head);font-weight:800;font-size:12.5px;line-height:1.2}
+.idf dd{margin:0;font-size:14.5px;line-height:1.3}
+.aboutcol h2{display:inline-block;position:relative;padding:5px 25px 7px;background:var(--paper);border:3px solid var(--line);border-radius:999px;font-size:clamp(27px,4.4vw,44px);box-shadow:5px 5px 0 var(--line)}
+#about{font-weight:400}
+.edu{background:var(--paper);border-width:3px;margin-top:22px}
+.stats{display:flex;flex-wrap:wrap;gap:13px;margin-top:22px}
+.stat{width:112px;height:112px;display:grid;place-content:center;text-align:center;border-radius:50%;background:var(--dark);color:#FFFDF6;border:3px solid var(--line)}
+.stat:nth-child(2){background:var(--gold);color:#26243A;rotate:-6deg}.stat:nth-child(3){background:#FFD9E4;color:#26243A;rotate:6deg}
+.stat b{display:block;font-family:var(--head);font-weight:800;font-size:29px;line-height:1.05}
+.stat span{font-size:13px;line-height:1.2}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:9px;margin-top:22px;padding:13px;background:var(--paper);border:3px solid var(--line);border-radius:20px}
+.tiles span{display:grid;place-content:center;aspect-ratio:1;border-radius:13px;border:2.5px solid #26243A;color:#26243A;font-family:var(--head);font-weight:800;font-size:14.5px;text-align:center;line-height:1}
+.tiles span:nth-child(4n+1){background:#AEB7F5}.tiles span:nth-child(4n+2){background:#FFD9E4}.tiles span:nth-child(4n+3){background:#DDE993}.tiles span:nth-child(4n){background:#FF9A73}
+
+/* Projects, skills and contact */
+.lead{color:var(--ink);font-weight:400}
+.winbar{background:#FFFDF6;color:#26243A}.winbar code{color:#514D6B}
+.base{background:#FF9A73}
+#crank{background:#FFDB70}
+.album{background-color:var(--paper);background-image:var(--grain)}
+.sticker{border-radius:6px 22px 22px 22px;background:#FFFDF6;box-shadow:0 0 0 2.5px #26243A,0 6px 0 #26243A}
+.sticker::before{content:"";position:absolute;left:-2px;top:-12px;width:46%;height:13px;background:#FFFDF6;border:2.5px solid #26243A;border-bottom:0;border-radius:9px 18px 0 0}
+.slot{padding-top:12px}
+#contact h2{font-size:clamp(48px,11vw,118px);line-height:.95}
+#contact .lead{color:var(--ink)}
+.cinfo{padding:16px 20px 8px;background:var(--dark);color:#FFFDF6;border:3px solid var(--line);border-radius:20px}
+.cinfo span{color:#CFCAE8}
+.quick button{border-color:var(--line)}
+.qr figcaption{color:var(--ink)}
+#contact .pill{background:#FFFDF6;color:#26243A}#contact .pill.hot{background:var(--tang)}
+#dock{background:var(--dark);color:#FFFDF6;border-color:var(--line);box-shadow:0 5px 0 #0004}
+#dock button:hover{background:#4B4963}
+#dock button[aria-checked="true"],#dock button[aria-pressed="true"]{background:#DDE993;color:#26243A}
+.sw::after{background:var(--dark)}
+body.dev .ffront,body.dev .fpaper,body.dev .fback,body.dev .fback::before,body.dev .tcard,body.dev .stat,body.dev .tiles,body.dev .tiles span,body.dev .cinfo,body.dev .ftab,body.dev .aboutcol h2{background:#17418F!important;color:#EAF2FF!important;box-shadow:none;border-color:#9FC2FF}
+body.dev .word{color:#EAF2FF}
+
+@media (max-width:900px){
+  #profile.open .strip span:nth-child(2){visibility:hidden}
+  .scene{flex-direction:column;align-items:stretch}
+  .t1,.t2{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;max-width:250px}
+  .t1{align-self:flex-start;margin:0 0 -6px;z-index:4}
+  .t2{align-self:flex-end;margin-top:-10px}
+  .scene{margin-top:12px}
+  .folder{width:100%}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  #hero{padding-top:calc(var(--top) + 104px)}
+  .bigbug{position:absolute;right:10px;top:-50px;width:90px}
+  .script{padding-right:0}
+  .keys{gap:8px 12px}
+  .ftab{min-width:0;padding:0 40px 0 18px;font-size:14.5px}
+  .tablist a{padding:0 12px;font-size:14px}
+  .band .wrap.strip{font-size:11.5px}
+  .stat{width:98px;height:98px}
+  .stat b{font-size:25px}
+}
+
+/* Closed folders show only their heads */
+.fbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,1,.4,1)}
+.band.open .fbody{grid-template-rows:1fr}
+.finner{position:relative;min-height:0;overflow:hidden}
+.band.settled .finner{overflow:visible}
+.band{transition:padding-bottom .45s cubic-bezier(.3,1,.4,1)}
+.band:not(.open){padding-bottom:58px}
+#contact:not(.open){padding-bottom:30px}
+.band .wrap.strip{cursor:pointer;transition:margin-bottom .45s cubic-bezier(.3,1,.4,1)}
+.band:not(.open) .wrap.strip{margin-bottom:0;border-bottom-color:transparent}
+.ftab{cursor:pointer;color:inherit;font-family:inherit;padding-right:60px}
+.ftab::before{content:"+";position:absolute;right:30px;top:50%;translate:0 -50%;font-weight:600;font-size:21px;line-height:1}
+.band.open .ftab::before{content:"\2212"}
+.ftab:hover{filter:brightness(1.05)}
+#hero{padding-bottom:104px}
+@media print{.fbody{display:block}.finner{overflow:visible}}
+
+/* Hamburger menu on small screens */
+#menubtn{display:none}
+@media (max-width:760px){
+  #tabs{justify-content:space-between}
+  #menubtn{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 15px;background:var(--dark);color:#FFFDF6;border:2.5px solid var(--line);border-top:0;border-radius:0 0 14px 14px;font-weight:500;font-size:15px}
+  .bars{display:grid;gap:4px;width:20px}
+  .bars i{display:block;height:2.5px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+  #tabs.menu-open .bars i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  #tabs.menu-open .bars i:nth-child(2){opacity:0}
+  #tabs.menu-open .bars i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .tablist{display:none;position:absolute;left:0;top:calc(100% + 7px);width:min(250px,calc(100vw - 92px));flex-direction:column;align-items:stretch;gap:6px;padding:9px;background:var(--paper);border:2.5px solid var(--line);border-radius:18px;box-shadow:0 6px 0 var(--line);overflow:visible}
+  #tabs.menu-open .tablist{display:flex}
+  .tablist a,.tablist a.on{min-height:46px;padding:0 15px;border:2.5px solid var(--line);border-radius:12px;font-size:15.5px}
+}
+.transbtn{margin-top:14px;min-height:44px;font-size:15.5px}
+#cd.wide{width:min(980px,calc(100vw - 24px))}
+.transnote{margin-top:6px;color:var(--soft);font-size:14.5px;line-height:1.45}
+
+/* Grades folder */
+:root{--gradefolder:#FFD3E2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gradefolder:#5A2E48}}
+:root[data-theme="dark"]{--gradefolder:#5A2E48}
+#grades{background-color:var(--gradefolder)}
+#grades .ftab{right:clamp(20px,16vw,220px)}
+.tablist a[data-id=grades]{background:var(--gradefolder)}
+.tablist a.on[data-id=grades]{background:var(--dark)}
+.gsum{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.gsum div{padding:9px 20px;background:var(--dark);color:#FFFDF6;border:3px solid var(--line);border-radius:18px}
+.gsum b{display:block;font-family:var(--head);font-weight:800;font-size:27px;line-height:1.1}
+.gsum span{font-size:14px;color:#CFCAE8}
+.gterms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:18px;margin-top:24px;align-items:start}
+.gterm{background:var(--paper);border:3px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 7px 0 var(--line)}
+.gterm h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:9px 16px;font-weight:500;font-size:17px;background:var(--sky);border-bottom:3px solid var(--line)}
+.gterm h3 span{font-size:14.5px;font-weight:400}
+.gterm table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35}
+.gterm th{padding:7px 8px;font-weight:500;font-size:13.5px;text-align:center;color:var(--soft)}
+.gterm th:first-child{padding-left:16px;text-align:left}
+.gterm td{padding:6px 8px;text-align:center;border-top:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
+.gterm td:first-child{padding-left:16px;text-align:left}
+.gterm td:last-child{padding-right:12px}
+.gp{display:inline-block;min-width:36px;padding:0 7px;border-radius:9px;font-weight:500;color:#26243A;background:#E9E5F2}
+.gp.a{background:#B5F5DC}.gp.b{background:#CFE6FF}.gp.c{background:#FFF09E}.gp.d{background:#FFC9B8}
+.gnote{margin-top:18px;font-size:14.5px;color:var(--ink)}
+body.dev .gterm,body.dev .gterm h3,body.dev .gsum div{background:#17418F!important;color:#EAF2FF;box-shadow:none;border-color:#9FC2FF}
 </style>
 </head>
 <body>
@@ -334,40 +551,53 @@ body.dev #insp{display:block}
   <div id="say"></div>
 </div>
 
-<nav id="tabs" aria-label="เมนูหลัก"><div class="tablist"><a href="#hero" data-id="hero">หน้าแรก</a><a href="#profile" data-id="profile">โปรไฟล์</a><a href="#projects" data-id="projects">โปรเจกต์</a><a href="#skills" data-id="skills">สกิล</a><a href="#certificates" data-id="certificates">เกียรติบัตร</a><a href="#contact" data-id="contact">ติดต่อ</a></div><button id="langbtn">EN</button></nav>
+<nav id="tabs" aria-label="เมนูหลัก"><button id="menubtn" aria-expanded="false" aria-controls="tablist"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="menulabel"></span></button><div class="tablist" id="tablist"><a href="#hero" data-id="hero">หน้าแรก</a><a href="#profile" data-id="profile">โปรไฟล์</a><a href="#grades" data-id="grades">ผลการเรียน</a><a href="#projects" data-id="projects">โปรเจกต์</a><a href="#skills" data-id="skills">สกิล</a><a href="#certificates" data-id="certificates">เกียรติบัตร</a><a href="#contact" data-id="contact">ติดต่อ</a></div><button id="langbtn">EN</button></nav>
 
 <button id="lamp" aria-label="สลับโหมดกลางวันและกลางคืน">
   <svg viewBox="0 0 48 88" aria-hidden="true"><path d="M24 0v50" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="2 4" stroke-linecap="round"/><circle cx="24" cy="60" r="13" fill="var(--gold)" stroke="var(--line)" stroke-width="2.5"/><path d="M19 58q5-6 10 0M20 66h8" stroke="#2A1A55" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
 </button>
 
 <main>
-<section id="hero" data-c="HeroKeyboard">
+<section id="hero" data-c="HeroFolder">
   <div class="wrap">
-    <div class="keys" id="keys"></div>
-    <div class="herotext">
-      <div>
-        <h1 id="hname"></h1>
-        <p id="hrole"></p>
-        <p id="hsub"></p>
-        <div class="cta">
-          <a class="pill hot" href="#projects">ดูโปรเจกต์</a>
-          <a class="pill" href="#contact">ติดต่อเมธาวี</a>
+    <div class="word" aria-hidden="true">Portfolio</div>
+    <div class="scene">
+      <div class="tcard t1"><b>2026 Edition</b><span>Web Developer</span></div>
+      <div class="folder">
+        <div class="fback"></div>
+        <div class="bigbug" data-bug></div>
+        <div class="fpaper"><div class="keys" id="keys"></div></div>
+        <div class="ffront">
+          <div class="script" aria-hidden="true">Metawee Maithong</div>
+          <h1 id="hname"></h1>
+          <p id="hrole"></p>
+          <p id="hsub"></p>
+          <div class="cta">
+            <a class="pill hot" href="#projects">ดูโปรเจกต์</a>
+            <a class="pill" href="#contact">ติดต่อเมธาวี</a>
+            <button class="pill" id="openall" aria-pressed="false"></button>
+          </div>
         </div>
       </div>
-      <div class="bigbug" data-bug></div>
+      <ul class="tcard t2"><li>Full-Stack Web</li><li>Mobile Applications</li><li>UI/UX Design</li></ul>
     </div>
   </div>
-  <button class="hidden-bug" data-hb="0" style="right:6%;bottom:128px"></button>
+  <button class="hidden-bug" data-hb="0" style="left:5%;bottom:96px"></button>
 </section>
 
 <section id="profile" class="band" data-c="ProfileSection">
+  <button class="ftab" data-id="profile" aria-expanded="false" aria-controls="body-profile"></button>
+  <div class="wrap strip"><span>PORTFOLIO</span><span>WEB DEVELOPER</span><span>20(26)</span></div>
+  <div class="fbody" id="body-profile"><div class="finner">
   <div class="wrap pgrid">
     <div>
       <div class="lanyard" id="lanyard">
         <div class="card3d" id="card">
           <div class="face front">
-            <img id="pic" alt="รูปโปรไฟล์ของเมธาวี ไหมทอง สวมแว่นตาและเสื้อคาร์ดิแกนสีชมพู">
-            <div class="tag"><b id="ctname"></b><span id="ctrole"></span></div>
+            <span class="hello">hello!</span>
+            <div class="photoframe"><img id="pic" alt=""></div>
+            <div class="tag"><b id="ctname"></b></div>
+            <dl class="idf"><div><dt>NICKNAME</dt><dd id="ctnick"></dd></div><div><dt>POSITION</dt><dd id="ctrole"></dd></div></dl>
           </div>
           <div class="face back" aria-hidden="true"><pre id="json"></pre></div>
         </div>
@@ -380,13 +610,34 @@ body.dev #insp{display:block}
       <div class="edu" data-c="EducationCard">
         <h3 id="eduname"></h3>
         <dl id="edulist"></dl>
+        <a class="pill transbtn" href="#grades" id="gradelink"></a>
       </div>
+      <div class="stats" id="stats"></div>
+      <div class="tiles" id="tiles"></div>
     </div>
   </div>
   <button class="hidden-bug" data-hb="1" style="right:12px;top:40px"></button>
+  </div></div>
+</section>
+
+<section id="grades" class="band" data-c="GradeRecord">
+  <button class="ftab" data-id="grades" aria-expanded="false" aria-controls="body-grades"></button>
+  <div class="wrap strip"><span>PORTFOLIO</span><span>WEB DEVELOPER</span><span>20(26)</span></div>
+  <div class="fbody" id="body-grades"><div class="finner">
+  <div class="wrap">
+    <h2></h2>
+    <p class="lead"></p>
+    <div class="gsum" id="gsum"></div>
+    <div class="gterms" id="gterms"></div>
+    <p class="gnote" id="gnote"></p>
+  </div>
+  </div></div>
 </section>
 
 <section id="projects" class="band" data-c="ProjectDesk">
+  <button class="ftab" data-id="projects" aria-expanded="false" aria-controls="body-projects"></button>
+  <div class="wrap strip"><span>PORTFOLIO</span><span>WEB DEVELOPER</span><span>20(26)</span></div>
+  <div class="fbody" id="body-projects"><div class="finner">
   <div class="wrap">
     <h2>โต๊ะทำงาน 4 โปรเจกต์</h2>
     <p class="lead">ลากแถบบนสุดของหน้าต่างเพื่อจัดโต๊ะใหม่ได้ หรือกดเปิดรายละเอียดของแต่ละงาน</p>
@@ -394,9 +645,13 @@ body.dev #insp{display:block}
       <button class="hidden-bug" data-hb="2" style="left:54%;top:300px"></button>
     </div>
   </div>
+  </div></div>
 </section>
 
 <section id="skills" class="band" data-c="SkillGacha">
+  <button class="ftab" data-id="skills" aria-expanded="false" aria-controls="body-skills"></button>
+  <div class="wrap strip"><span>PORTFOLIO</span><span>WEB DEVELOPER</span><span>20(26)</span></div>
+  <div class="fbody" id="body-skills"><div class="finner">
   <div class="wrap">
     <h2>ตู้กาชาสกิล</h2>
     <p class="lead">หมุนคันโยกเพื่อเปิดสกิลทีละหมวด ถ้ารีบก็กดดูทั้งหมดได้เลย</p>
@@ -419,18 +674,26 @@ body.dev #insp{display:block}
     <div id="allskills" hidden></div>
   </div>
   <button class="hidden-bug" data-hb="3" style="right:14px;top:64px"></button>
+  </div></div>
 </section>
 
 <section id="certificates" class="band" data-c="StickerAlbum">
+  <button class="ftab" data-id="certificates" aria-expanded="false" aria-controls="body-certificates"></button>
+  <div class="wrap strip"><span>PORTFOLIO</span><span>WEB DEVELOPER</span><span>20(26)</span></div>
+  <div class="fbody" id="body-certificates"><div class="finner">
   <div class="wrap">
     <h2>สมุดสติกเกอร์เกียรติบัตร</h2>
     <p class="lead">8 สัมฤทธิบัตรจากมหาวิทยาลัยเทคโนโลยีสุรนารี ลอกสติกเกอร์เพื่อดูใบจริง</p>
     <div class="album" id="album"></div>
   </div>
   <button class="hidden-bug" data-hb="4" style="left:6px;bottom:44px"></button>
+  </div></div>
 </section>
 
 <section id="contact" class="band" data-c="TerminalContact">
+  <button class="ftab" data-id="contact" aria-expanded="false" aria-controls="body-contact"></button>
+  <div class="wrap strip"><span>PORTFOLIO</span><span>WEB DEVELOPER</span><span>20(26)</span></div>
+  <div class="fbody" id="body-contact"><div class="finner">
   <div class="wrap">
     <h2>คุยกับเมธาวี</h2>
     <p class="lead">พิมพ์คำสั่งใน Terminal หรือใช้ปุ่มด้านข้างก็ได้</p>
@@ -455,6 +718,7 @@ body.dev #insp{display:block}
       </div>
     </div>
   </div>
+  </div></div>
 </section>
 </main>
 <footer><div class="wrap">เมธาวี ไหมทอง, 2026</div></footer>
@@ -534,35 +798,35 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{re
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const P=PORTFOLIO;
 const TEXT={
- th:{title:"Portfolio Metawee",fullName:"เมธาวี ไหมทอง (Metawee Maithong)",seeking:"กำลังมองหาโอกาสร่วมงานในตำแหน่ง Web Developer",langRow:"ภาษา",nickLabel:"ชื่อเล่น",langBtn:"EN",langAria:"Switch to English",letter:"ตัวอักษร",
-  tabs:{hero:"หน้าแรก",profile:"โปรไฟล์",projects:"โปรเจกต์",skills:"สกิล",certificates:"เกียรติบัตร",contact:"ติดต่อ"},
-  static:{"#loader>div:nth-child(2)":"น้องบั๊กกำลังซ่อมเว็บ…","#hero .cta a:nth-child(1)":"ดูโปรเจกต์","#hero .cta a:nth-child(2)":"ติดต่อเมธาวี","#profile h2":"นี่คือ Panda","#flip":"พลิกการ์ด","#swing":"แกว่งการ์ด","#cardhint":"ลากการ์ดให้แกว่ง เหวี่ยงแรง ๆ ให้หมุน หรือแตะเพื่อพลิก","#projects h2":"โต๊ะทำงาน 4 โปรเจกต์","#projects .lead":"ลากแถบบนสุดของหน้าต่างเพื่อจัดโต๊ะใหม่ได้ หรือกดเปิดรายละเอียดของแต่ละงาน","#skills h2":"ตู้กาชาสกิล","#skills .lead":"หมุนคันโยกเพื่อเปิดสกิลทีละหมวด ถ้ารีบก็กดดูทั้งหมดได้เลย","#spin":"หมุนตู้กาชา","#certificates h2":"สมุดสติกเกอร์เกียรติบัตร","#certificates .lead":"8 สัมฤทธิบัตรจากมหาวิทยาลัยเทคโนโลยีสุรนารี ลอกสติกเกอร์เพื่อดูใบจริง","#contact h2":"คุยกับเมธาวี","#contact .lead":"พิมพ์คำสั่งใน Terminal หรือใช้ปุ่มด้านข้างก็ได้","#mail":"ส่งอีเมลถึงเมธาวี","#copymail":"คัดลอกอีเมล","[data-resume]":"ดาวน์โหลด Resume","#hrbtn":"โหมด HR",".dl-l":"เสียง","footer .wrap":"เมธาวี ไหมทอง, 2026"},
-  aria:{"#tabs":"เมนูหลัก","#lamp":"สลับโหมดกลางวันและกลางคืน","#crank":"หมุนตู้กาชาเพื่อเปิดสกิลหมวดถัดไป","#dock":"เครื่องมือของเว็บไซต์","#sound":"เสียงเอฟเฟกต์","#bugbtn":"บั๊กที่จับได้","[data-close]":"ปิด","[data-hb]":"จับบั๊กที่ซ่อนอยู่","#card":"การ์ดโปรไฟล์ กด Enter เพื่อพลิก และใช้ปุ่มลูกศรเพื่อแกว่ง"},
-  picAlt:"รูปโปรไฟล์ของเมธาวี ไหมทอง สวมแว่นตาและเสื้อคาร์ดิแกนสีชมพู",candidate:"Web Developer candidate",hello:"สวัสดี เราคือน้องบั๊ก ไกด์ของเว็บนี้",dizzy:"เวียนหัวแล้ว ขอพักแป๊บนึง",load:["npm run fix-everything","ซ่อมบั๊กแล้ว 3 ตัว","เหลือแค่ชื่อเจ้าของเว็บ"],
+ th:{title:"Portfolio Metawee",fullName:"เมธาวี ไหมทอง (Metawee Maithong)",seeking:"กำลังมองหาโอกาสร่วมงานในตำแหน่ง Web Developer",langRow:"ภาษา",transBtn:"ดูผลการเรียน",gh:["ผลการเรียน","เกรดรายวิชาตั้งแต่ปี 2024 ถึงภาคการศึกษาที่ 1/2026"],gterm:(n,y)=>`ภาคการศึกษาที่ ${n}/${y}`,gcols:["รายวิชา","หน่วยกิต","เกรด"],gcredits:"หน่วยกิตสะสม",gnote:"S = ผ่าน, W = ถอนรายวิชา",openHint:"กดเพื่อเปิดแฟ้ม",openAll:"เปิดทุกแฟ้ม",closeAll:"ปิดทุกแฟ้ม",nickLabel:"ชื่อเล่น",langBtn:"EN",langAria:"Switch to English",letter:"ตัวอักษร",
+  tabs:{hero:"หน้าแรก",profile:"โปรไฟล์",grades:"ผลการเรียน",projects:"โปรเจกต์",skills:"สกิล",certificates:"เกียรติบัตร",contact:"ติดต่อ"},
+  static:{"#loader>div:nth-child(2)":"น้องบั๊กกำลังซ่อมเว็บ…","#hero .cta a:nth-child(1)":"ดูโปรเจกต์","#hero .cta a:nth-child(2)":"ติดต่อเมธาวี","#profile h2":"สวัสดี เราคือ Panda","#flip":"พลิกการ์ด","#swing":"แกว่งการ์ด","#cardhint":"ดึงการ์ดขึ้นลงให้เด้ง ลากข้างให้แกว่ง เหวี่ยงแรง ๆ ให้หมุน หรือแตะเพื่อพลิก","#projects h2":"โต๊ะทำงาน 4 โปรเจกต์","#projects .lead":"ลากแถบบนสุดของหน้าต่างเพื่อจัดโต๊ะใหม่ได้ หรือกดเปิดรายละเอียดของแต่ละงาน","#skills h2":"ตู้กาชาสกิล","#skills .lead":"หมุนคันโยกเพื่อเปิดสกิลทีละหมวด ถ้ารีบก็กดดูทั้งหมดได้เลย","#spin":"หมุนตู้กาชา","#certificates h2":"สมุดสติกเกอร์เกียรติบัตร","#certificates .lead":"8 สัมฤทธิบัตรจากมหาวิทยาลัยเทคโนโลยีสุรนารี ลอกสติกเกอร์เพื่อดูใบจริง","#contact h2":"มาร่วมงานกัน!","#contact .lead":"พิมพ์คำสั่งใน Terminal หรือใช้ปุ่มด้านข้างก็ได้","#mail":"ส่งอีเมลถึงเมธาวี","#copymail":"คัดลอกอีเมล","[data-resume]":"ดาวน์โหลด Resume","#hrbtn":"โหมด HR",".dl-l":"เสียง","footer .wrap":"เมธาวี ไหมทอง, 2026"},
+  aria:{"#menubtn":"เปิดเมนู","#tabs":"เมนูหลัก","#lamp":"สลับโหมดกลางวันและกลางคืน","#crank":"หมุนตู้กาชาเพื่อเปิดสกิลหมวดถัดไป","#dock":"เครื่องมือของเว็บไซต์","#sound":"เสียงเอฟเฟกต์","#bugbtn":"บั๊กที่จับได้","[data-close]":"ปิด","[data-hb]":"จับบั๊กที่ซ่อนอยู่","#card":"การ์ดโปรไฟล์ กด Enter เพื่อพลิก และใช้ปุ่มลูกศรเพื่อแกว่ง"},
+  picAlt:"รูปโปรไฟล์ของเมธาวี ไหมทอง สวมแว่นตาและเสื้อคาร์ดิแกนสีชมพู",candidate:"Web Developer",hello:"สวัสดี เราคือน้องบั๊ก ไกด์ของเว็บนี้",dizzy:"เวียนหัวแล้ว ขอพักแป๊บนึง",load:["npm run fix-everything","ซ่อมบั๊กแล้ว 3 ตัว","เหลือแค่ชื่อเจ้าของเว็บ"],
   lines:{profile:"ลองลากการ์ดแล้วเหวี่ยงดูสิ",projects:"หน้าต่างพวกนี้ลากได้ด้วย",skills:"หมุนตู้กาชาดูเลย",certificates:"ลอกสติกเกอร์เบา ๆ นะ",contact:"ลองพิมพ์ hire-me ใน Terminal"},
   open:"เปิดรายละเอียด",didThis:"สิ่งที่ทำ",tech:"เทคโนโลยี",opened:(a,b)=>`เปิดแล้ว ${a} จาก ${b} หมวด`,capTitle:"แคปซูลรออยู่ 7 หมวด",capBody:"กดหมุนตู้กาชาเพื่อเปิดหมวดแรก",showAll:"ดูสกิลทั้งหมด",hideAll:"ซ่อนรายการสกิล",
   school:"มหาวิทยาลัยเทคโนโลยีสุรนารี",certAlt:x=>`สัมฤทธิบัตร ${x} ของเมธาวี ไหมทอง`,
-  help:"คำสั่งที่ใช้ได้: about, projects, skills, certs, contact, hire-me, clear",tContact:(p,e)=>`โทร ${p}\nอีเมล ${e}`,hireSay:"เย้ ส่งอีเมลหาเมธาวีได้เลย",hire:e=>`เยี่ยมเลย! ส่งอีเมลชวนคุยได้ที่ ${e}`,sudo:"Permission denied: ต้องสัมภาษณ์เมธาวีก่อน",nf:c=>`ไม่พบคำสั่ง "${c}" ลองพิมพ์ help`,welcome:"ยินดีต้อนรับสู่ Terminal ของเมธาวี\nพิมพ์ help เพื่อดูคำสั่งทั้งหมด",
+  help:"คำสั่งที่ใช้ได้: about, projects, skills, certs, grades, contact, hire-me, clear",tContact:(p,e)=>`โทร ${p}\nอีเมล ${e}`,hireSay:"เย้ ส่งอีเมลหาเมธาวีได้เลย",hire:e=>`เยี่ยมเลย! ส่งอีเมลชวนคุยได้ที่ ${e}`,sudo:"Permission denied: ต้องสัมภาษณ์เมธาวีก่อน",nf:c=>`ไม่พบคำสั่ง "${c}" ลองพิมพ์ help`,welcome:"ยินดีต้อนรับสู่ Terminal ของเมธาวี\nพิมพ์ help เพื่อดูคำสั่งทั้งหมด",
   qrAlt:"QR Code เพิ่มเพื่อน LINE ของเมธาวี",qrCap:"สแกนเพื่อเพิ่มเมธาวีเป็นเพื่อนใน LINE",copied:"คัดลอกอีเมลแล้ว",cPhone:"โทรศัพท์",cMail:"อีเมล",cArea:"พื้นที่",mailSub:"สนใจคุยเรื่องตำแหน่ง Web Developer",
   allBugs:"จับบั๊กครบ 5 ตัวแล้ว! ตาดีแบบนี้ เมธาวีขอชวนมาเป็นคู่ Code Review",gotBug:(a)=>`จับได้แล้ว ${a} จาก 5 ตัว`,bugsDone:"จับบั๊กครบแล้ว เว็บนี้สะอาดเอี่ยม",bugsLeft:a=>`มีบั๊กซ่อนอยู่ในเว็บ 5 ตัว จับได้แล้ว ${a} ตัว ลองมองตามมุมของแต่ละส่วน`,
   devHint:"แตะหรือกด Tab ไปที่กรอบสีเหลือง เพื่อดูโครงสร้างและเหตุผลด้านการออกแบบ",devSay:"นี่คือโครงของเว็บ ลองแตะกรอบสีเหลืองดู",mLoad:"เวลาโหลด",mSize:"ขนาดหน้า",
   saved:"บันทึก Resume แล้ว",retry:"ลองกดอีกครั้งในอีกสักครู่",
   hr:{grad:"คาดว่าจบการศึกษา มิถุนายน 2027",contact:"ติดต่อ",edu:"การศึกษา",degree:"วท.บ. เทคโนโลยีสารสนเทศ",skills:"สกิลหลัก",projects:"โปรเจกต์",certs:"เกียรติบัตร",more:n=>`และอีก ${n} ใบในระดับ Achievement`,lang:"ภาษา",ref:"บุคคลอ้างอิง",refNote:"ขอช่องทางติดต่อได้จากผู้สมัคร",mail:"ส่งอีเมล",resume:"ดาวน์โหลด Resume"}},
- en:{title:"Portfolio Metawee",fullName:"Metawee Maithong (เมธาวี ไหมทอง)",seeking:"Looking for an opportunity as a Web Developer.",langRow:"Languages",nickLabel:"Nickname:",langBtn:"ไทย",langAria:"เปลี่ยนเป็นภาษาไทย",letter:"Letter",
-  tabs:{hero:"Home",profile:"Profile",projects:"Projects",skills:"Skills",certificates:"Certificates",contact:"Contact"},
-  static:{"#loader>div:nth-child(2)":"Bug Buddy is fixing the site…","#hero .cta a:nth-child(1)":"See projects","#hero .cta a:nth-child(2)":"Contact Metawee","#profile h2":"Meet Panda","#flip":"Flip card","#swing":"Swing card","#cardhint":"Drag the card to swing it, fling it to spin, or tap to flip.","#projects h2":"A desk with 4 projects","#projects .lead":"Drag a window by its top bar to rearrange the desk, or open one for the details.","#skills h2":"The skill gacha","#skills .lead":"Turn the crank to open one skill group at a time. In a hurry? Show them all.","#spin":"Turn the crank","#certificates h2":"Certificate sticker album","#certificates .lead":"8 certificates from Suranaree University of Technology. Peel a sticker to see the original.","#contact h2":"Talk to Metawee","#contact .lead":"Type a command in the terminal, or use the buttons beside it.","#mail":"Email Metawee","#copymail":"Copy email","[data-resume]":"Download Resume","#hrbtn":"HR mode",".dl-l":"Sound","footer .wrap":"Metawee Maithong, 2026"},
-  aria:{"#tabs":"Main menu","#lamp":"Switch between day and night","#crank":"Turn the crank to open the next skill group","#dock":"Site tools","#sound":"Sound effects","#bugbtn":"Bugs caught","[data-close]":"Close","[data-hb]":"Catch the hidden bug","#card":"Profile card. Press Enter to flip and arrow keys to swing."},
-  picAlt:"Profile photo of Metawee Maithong wearing glasses and a pink cardigan",candidate:"Web Developer candidate",hello:"Hi! I’m Bug Buddy, your guide.",dizzy:"Whoa, I’m dizzy. Give me a sec.",load:["npm run fix-everything","3 bugs fixed","Just the owner’s name left"],
+ en:{title:"Portfolio Metawee",fullName:"Metawee Maithong (เมธาวี ไหมทอง)",seeking:"Looking for an opportunity as a Web Developer.",langRow:"Languages",transBtn:"View grades",gh:["Academic record","Course grades from 2024 through Trimester 1, 2026"],gterm:(n,y)=>`Trimester ${n}, ${y}`,gcols:["Course","Credits","Grade"],gcredits:"Total credits",gnote:"S = Satisfactory, W = Withdrawal",openHint:"Tap to open",openAll:"Open all folders",closeAll:"Close all folders",nickLabel:"Nickname:",langBtn:"ไทย",langAria:"เปลี่ยนเป็นภาษาไทย",letter:"Letter",
+  tabs:{hero:"Home",profile:"Profile",grades:"Grades",projects:"Projects",skills:"Skills",certificates:"Certificates",contact:"Contact"},
+  static:{"#loader>div:nth-child(2)":"Bug Buddy is fixing the site…","#hero .cta a:nth-child(1)":"See projects","#hero .cta a:nth-child(2)":"Contact Metawee","#profile h2":"Hi! I’m Panda","#flip":"Flip card","#swing":"Swing card","#cardhint":"Pull the card up or down to bounce it, drag sideways to swing, fling to spin, or tap to flip.","#projects h2":"A desk with 4 projects","#projects .lead":"Drag a window by its top bar to rearrange the desk, or open one for the details.","#skills h2":"The skill gacha","#skills .lead":"Turn the crank to open one skill group at a time. In a hurry? Show them all.","#spin":"Turn the crank","#certificates h2":"Certificate sticker album","#certificates .lead":"8 certificates from Suranaree University of Technology. Peel a sticker to see the original.","#contact h2":"Work with me!","#contact .lead":"Type a command in the terminal, or use the buttons beside it.","#mail":"Email Metawee","#copymail":"Copy email","[data-resume]":"Download Resume","#hrbtn":"HR mode",".dl-l":"Sound","footer .wrap":"Metawee Maithong, 2026"},
+  aria:{"#menubtn":"Open menu","#tabs":"Main menu","#lamp":"Switch between day and night","#crank":"Turn the crank to open the next skill group","#dock":"Site tools","#sound":"Sound effects","#bugbtn":"Bugs caught","[data-close]":"Close","[data-hb]":"Catch the hidden bug","#card":"Profile card. Press Enter to flip and arrow keys to swing."},
+  picAlt:"Profile photo of Metawee Maithong wearing glasses and a pink cardigan",candidate:"Web Developer",hello:"Hi! I’m Bug Buddy, your guide.",dizzy:"Whoa, I’m dizzy. Give me a sec.",load:["npm run fix-everything","3 bugs fixed","Just the owner’s name left"],
   lines:{profile:"Try dragging and flinging the card.",projects:"You can drag these windows.",skills:"Go on, turn the crank.",certificates:"Peel gently, please.",contact:"Try typing hire-me in the terminal."},
   open:"Open details",didThis:"What I did",tech:"Technology",opened:(a,b)=>`${a} of ${b} groups opened`,capTitle:"7 capsules are waiting",capBody:"Turn the crank to open the first group.",showAll:"Show all skills",hideAll:"Hide skill list",
   school:"Suranaree University of Technology",certAlt:x=>`${x} certificate of Metawee Maithong`,
-  help:"Available commands: about, projects, skills, certs, contact, hire-me, clear",tContact:(p,e)=>`Phone ${p}\nEmail ${e}`,hireSay:"Yay! Go ahead and email Metawee.",hire:e=>`Great choice! Send your invitation to ${e}`,sudo:"Permission denied: interview Metawee first",nf:c=>`Command "${c}" not found. Type help to see what works.`,welcome:"Welcome to Metawee’s terminal\nType help to see all commands",
+  help:"Available commands: about, projects, skills, certs, grades, contact, hire-me, clear",tContact:(p,e)=>`Phone ${p}\nEmail ${e}`,hireSay:"Yay! Go ahead and email Metawee.",hire:e=>`Great choice! Send your invitation to ${e}`,sudo:"Permission denied: interview Metawee first",nf:c=>`Command "${c}" not found. Type help to see what works.`,welcome:"Welcome to Metawee’s terminal\nType help to see all commands",
   qrAlt:"LINE QR code to add Metawee",qrCap:"Scan to add Metawee on LINE",copied:"Email copied",cPhone:"Phone",cMail:"Email",cArea:"Based in",mailSub:"Web Developer opportunity",
   allBugs:"All 5 bugs caught! With eyes like that, Metawee would love you as a code reviewer.",gotBug:(a)=>`Caught ${a} of 5`,bugsDone:"All bugs caught. This site is spotless.",bugsLeft:a=>`5 bugs are hiding on this site. You’ve caught ${a}. Check the corners of each section.`,
   devHint:"Tap or Tab to a yellow outline to see the structure and design reasoning.",devSay:"This is the site’s skeleton. Tap a yellow outline.",mLoad:"Load time",mSize:"Page size",
   saved:"Resume saved",retry:"Try again in a moment",
   hr:{grad:"expected graduation June 2027",contact:"Contact",edu:"Education",degree:"B.Sc. in Information Technology",skills:"Key skills",projects:"Projects",certs:"Certificates",more:n=>`Plus ${n} more at Achievement level`,lang:"Languages",ref:"Reference",refNote:"Contact details available from the applicant",mail:"Send email",resume:"Download Resume"},
-  why:{HeroKeyboard:"Hello World sits on keycaps because it is the first program many developers write, and it can be pressed right from the first screen.",ProfileSection:"A lanyard badge replaces the usual photo-and-text block, so the profile photo gets attention first.",EducationCard:"This uses a <dl> because the data is label and value pairs, which screen readers can announce correctly.",ProjectDesk:"Desktop uses absolute positioning so windows can be dragged. Mobile switches to Grid for easy reading.",BrowserWindow:"The key content sits behind a button, so nobody has to drag a window to see the work.",SkillGacha:"The gacha is the fun route. The show-all button means people in a hurry never have to play.",StickerAlbum:"Gold and silver match the award levels on the real certificates, so they read at a glance.",Sticker:"Each sticker is a real <button>, so certificates open from the keyboard too.",TerminalContact:"The terminal is an extra. Real contact links always sit beside it."}}
+  why:{HeroFolder:"The page opens as a folder because a portfolio is a file of work, so every section is a folder with its own tab.",ProfileSection:"A lanyard badge replaces the usual photo-and-text block, so the profile photo gets attention first.",GradeRecord:"Each term is a real table, so screen readers keep course, credits, and grade together.",EducationCard:"This uses a <dl> because the data is label and value pairs, which screen readers can announce correctly.",ProjectDesk:"Desktop uses absolute positioning so windows can be dragged. Mobile switches to Grid for easy reading.",BrowserWindow:"The key content sits behind a button, so nobody has to drag a window to see the work.",SkillGacha:"The gacha is the fun route. The show-all button means people in a hurry never have to play.",StickerAlbum:"Gold and silver match the award levels on the real certificates, so they read at a glance.",Sticker:"Each sticker is a real <button>, so certificates open from the keyboard too.",TerminalContact:"The terminal is an extra. Real contact links always sit beside it."}}
 };
 const tr=k=>TEXT[lang][k];
 let lang=store.get("lang","th"),lastPrize=null;
@@ -617,7 +881,7 @@ function onScroll(){
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
 const lines=()=>tr("lines");
 const seen=new Set;
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen.has(e.target.id)&&lines()[e.target.id]){seen.add(e.target.id);speak(lines()[e.target.id])}}),{threshold:.22});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.target.classList.contains("open")&&!seen.has(e.target.id)&&lines()[e.target.id]){seen.add(e.target.id);speak(lines()[e.target.id])}}),{threshold:.22});
 $$("main section").forEach(s=>io.observe(s));
 addEventListener("pointermove",e=>{$$(".pupil").forEach(p=>{const r=p.ownerSVGElement.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.3),l=Math.hypot(dx,dy)||1;p.style.transform=`translate(${dx/l*3.4}px,${dy/l*3.4}px)`})},{passive:true});
 
@@ -627,7 +891,7 @@ const wordsEl=$("#keys");let idx=0;
 $("#hname").textContent=`${P.nameTh}, ${P.role}`;$("#hsub").textContent=P.intro;
 addEventListener("keydown",e=>{if(e.target.matches("input"))return;const k=e.key.toUpperCase();if(k.length!==1)return;const m=$$(".key").find(x=>x.textContent===k&&!x.classList.contains("down"));if(m){m.classList.add("down");blip(300+k.charCodeAt(0)*5,.09);setTimeout(()=>m.classList.remove("down"),120)}});
 
-function finishLoad(){const l=$("#loader");l.classList.add("done");document.body.classList.add("ready");setTimeout(()=>{l.remove();speak(tr("hello"))},650)}
+function finishLoad(){const l=$("#loader");l.classList.add("done");document.body.classList.add("ready");setTimeout(()=>{l.remove();if(innerWidth>620)speak(tr("hello"))},650)}
 if(reduced)finishLoad();else{const t=tr("load");let i=0;const iv=setInterval(()=>{i++;if(t[i])$("#ltext").textContent=t[i]},430);setTimeout(()=>{clearInterval(iv);finishLoad()},1350)}
 
 /* ---------- Profile card ---------- */
@@ -641,9 +905,9 @@ const S={x:0,y:0,vx:0,vy:0,spin:0,vs:0,target:0,free:false,tx:0,ty:0,ctx:0,cty:0
 let typed=false;
 function typeJson(){if(typed)return;typed=true;const el=$("#json");if(reduced){el.textContent=jsonText;return}let i=0;const iv=setInterval(()=>{i+=2;el.textContent=jsonText.slice(0,i);if(i>=jsonText.length)clearInterval(iv)},14)}
 function drawCard(){const a=Math.max(-26,Math.min(26,-S.x*.05-S.vx*.45));card.style.transform=`translate3d(${S.x}px,${S.y}px,0) rotateZ(${a}deg) rotateX(${S.ctx}deg) rotateY(${S.spin+S.cty}deg)`;
- const L=(parseFloat(getComputedStyle(prof).paddingTop)||100)+(parseFloat(getComputedStyle(lan).paddingTop)||60)+4;lan.style.setProperty("--sa",-Math.atan2(S.x,L+S.y)+"rad");lan.style.setProperty("--sl",Math.hypot(S.x,L+S.y)/L);card.style.setProperty("--sheen",S.x*.4+S.spin*.2+"deg")}
+ const L=Math.min(116,Math.max(64,innerWidth*.1))+(parseFloat(getComputedStyle(lan).paddingTop)||60)+4;lan.style.setProperty("--sa",-Math.atan2(S.x,L+S.y)+"rad");lan.style.setProperty("--sl",Math.hypot(S.x,L+S.y)/L);card.style.setProperty("--sheen",S.x*.4+S.spin*.2+"deg");card.classList.toggle("showback",Math.cos((S.spin+S.cty)*Math.PI/180)<0)}
 function physics(){
- if(!S.drag){S.vx+=-S.x*.02;S.vx*=.968;S.vy+=-S.y*.09;S.vy*=.84;S.x+=S.vx;S.y+=S.vy}
+ if(!S.drag){S.vx+=-S.x*.02;S.vx*=.968;S.vy+=-S.y*.055;S.vy*=.9;S.x+=S.vx;S.y+=S.vy;if(S.y<-95){S.y=-95;S.vy*=-.4}}
  if(S.free){S.spin+=S.vs;S.turn+=Math.abs(S.vs);S.vs*=.978;if(Math.abs(S.vs)<5){S.free=false;S.target=Math.round(S.spin/180)*180;if(S.turn>=540)speak(tr("dizzy"));S.turn=0}}
  else{S.vs+=(S.target-S.spin)*.07;S.vs*=.8;S.spin+=S.vs}
  S.ctx+=(S.tx-S.ctx)*.14;S.cty+=(S.ty-S.cty)*.14}
@@ -657,10 +921,10 @@ function nudge(v){if(reduced)return;S.vx+=v;prof.classList.add("lift");blip(300)
 $("#flip").onclick=flipCard;
 $("#swing").onclick=()=>nudge(S.x>0?-17:17);
 card.tabIndex=0;card.setAttribute("role","button");
-card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flipCard()}else if(e.key==="ArrowLeft"){e.preventDefault();nudge(-14)}else if(e.key==="ArrowRight"){e.preventDefault();nudge(14)}});
+card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flipCard()}else if(e.key==="ArrowLeft"){e.preventDefault();nudge(-14)}else if(e.key==="ArrowUp"){e.preventDefault();S.vy-=12;prof.classList.add("lift");kick()}else if(e.key==="ArrowDown"){e.preventDefault();S.vy+=16;prof.classList.add("lift");kick()}else if(e.key==="ArrowRight"){e.preventDefault();nudge(14)}});
 let dragStart=null;
 card.addEventListener("pointerdown",e=>{if(document.body.classList.contains("dev"))return;if(reduced){dragStart={t:performance.now(),px:e.clientX,py:e.clientY,moved:0};return}card.setPointerCapture(e.pointerId);S.drag=true;S.free=false;S.vx=S.vy=0;prof.classList.add("lift");dragStart={t:performance.now(),px:e.clientX,py:e.clientY,ox:S.x,oy:S.y,moved:0,lx:S.x};kick()});
-card.addEventListener("pointermove",e=>{if(!dragStart||!S.drag)return;const dx=e.clientX-dragStart.px,dy=e.clientY-dragStart.py;dragStart.moved=Math.max(dragStart.moved,Math.hypot(dx,dy));const lim=innerWidth*.42;S.x=Math.max(-lim,Math.min(lim,dragStart.ox+dx*.9));S.y=Math.max(-40,Math.min(210,dragStart.oy+dy*.8));S.vx=S.vx*.6+(S.x-dragStart.lx)*.4;dragStart.lx=S.x});
+card.addEventListener("pointermove",e=>{if(!dragStart||!S.drag)return;const dx=e.clientX-dragStart.px,dy=e.clientY-dragStart.py;dragStart.moved=Math.max(dragStart.moved,Math.hypot(dx,dy));const lim=innerWidth*.42;S.x=Math.max(-lim,Math.min(lim,dragStart.ox+dx*.9));const py=S.y;S.y=Math.max(-80,Math.min(320,dragStart.oy+dy*.9));S.vy=S.vy*.6+(S.y-py)*.4;S.vx=S.vx*.6+(S.x-dragStart.lx)*.4;dragStart.lx=S.x});
 function endDrag(cancelled){if(!dragStart)return;const d=dragStart;dragStart=null;const quick=d.moved<7&&performance.now()-d.t<320;if(reduced){if(quick&&!cancelled)flipCard();return}S.drag=false;if(quick&&!cancelled){flipCard();return}if(Math.abs(S.vx)>5){S.free=true;S.turn=0;S.vs=Math.max(-40,Math.min(40,S.vx*2.4));blip(620)}kick()}
 card.addEventListener("pointerup",()=>endDrag(false));
 card.addEventListener("pointercancel",()=>endDrag(true));
@@ -714,6 +978,7 @@ const out=$("#out");
 function print(t,me){const d=document.createElement("div");if(me)d.className="me";d.textContent=t;out.append(d);out.scrollTop=out.scrollHeight}
 const cmds={
  help:()=>tr("help"),
+ grades:()=>{const x=$("#grades");setFolder(x,true);reveal(x);return `GPAX ${GRADES.at(-1).gpax}`},
  about:()=>`${P.nameTh} (${P.nick})\n${P.intro}`,
  projects:()=>P.projects.map(p=>`- ${p.title}: ${p.sub}`).join("\n"),
  skills:()=>P.skills.slice(0,5).map(s=>`- ${s.name}: ${s.items.join(", ")}`).join("\n"),
@@ -755,9 +1020,9 @@ $("#lamp").onclick=e=>{const l=e.currentTarget;l.classList.add("pull");setTimeou
 
 /* ---------- Dev Mode: real numbers only ---------- */
 const WHY={
- HeroKeyboard:"ใช้คำว่า Hello World บนแป้นคีย์บอร์ด เพราะเป็นโปรแกรมแรกของนักพัฒนาหลายคน และกดเล่นได้ตั้งแต่หน้าแรก",
+ HeroFolder:"เปิดเว็บด้วยแฟ้มผลงาน เพราะ Portfolio คือแฟ้มรวมงาน แต่ละส่วนจึงเป็นแฟ้มที่มีแท็บของตัวเอง",
  ProfileSection:"ใช้บัตรห้อยคอแทนบล็อกรูปกับข้อความ เพื่อให้รูปโปรไฟล์เป็นจุดสนใจแรกของส่วนนี้",
- EducationCard:"ใช้ <dl> เพราะข้อมูลเป็นคู่หัวข้อกับค่า โปรแกรมอ่านหน้าจอจึงอ่านความสัมพันธ์ได้ถูกต้อง",
+ GradeRecord:"ใช้ตารางจริงต่อภาคการศึกษา โปรแกรมอ่านหน้าจอจึงอ่านรายวิชา หน่วยกิต และเกรดได้ตรงกัน",EducationCard:"ใช้ <dl> เพราะข้อมูลเป็นคู่หัวข้อกับค่า โปรแกรมอ่านหน้าจอจึงอ่านความสัมพันธ์ได้ถูกต้อง",
  ProjectDesk:"เดสก์ท็อปใช้ตำแหน่ง absolute เพื่อให้ลากได้ ส่วนมือถือเปลี่ยนเป็น Grid เพื่อให้เลื่อนอ่านสบาย",
  BrowserWindow:"เนื้อหาสำคัญอยู่ในปุ่มเปิดรายละเอียด จึงไม่ต้องลากหน้าต่างก็ดูงานได้ครบ",
  SkillGacha:"การสุ่มทำให้สนุก แต่ปุ่มดูสกิลทั้งหมดช่วยให้ผู้ที่รีบไม่ต้องเล่นก่อนเห็นข้อมูล",
@@ -778,7 +1043,7 @@ font: ${cs.fontWeight} ${cs.fontSize};</pre><p>${esc((TEXT[lang].why||WHY)[n]||"
 function setDev(on,x,y){sweep(x,y,()=>{document.body.classList.toggle("dev",on)});$("#devbtn").setAttribute("aria-checked",on);$$("main [data-c]").forEach(c=>{if(!c.matches("button,a"))on?c.setAttribute("tabindex","0"):c.removeAttribute("tabindex")});
  fpsOn=on;if(on){frames=0;fpsAt=performance.now();requestAnimationFrame(loop);inspect(null);speak(tr("devSay"))}else $$(".pick").forEach(x=>x.classList.remove("pick"))}
 $("#devbtn").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();setDev(!document.body.classList.contains("dev"),r.left+40,r.top+20)};
-document.addEventListener("click",e=>{if(!document.body.classList.contains("dev"))return;const t=e.target.closest("main [data-c]");if(!t)return;e.preventDefault();e.stopPropagation();const inner=e.target.closest("[data-c]");inspect(inner)},true);
+document.addEventListener("click",e=>{if(!document.body.classList.contains("dev")||e.target.closest(".ftab,.strip"))return;const t=e.target.closest("main [data-c]");if(!t)return;e.preventDefault();e.stopPropagation();const inner=e.target.closest("[data-c]");inspect(inner)},true);
 document.addEventListener("focusin",e=>{if(document.body.classList.contains("dev")&&e.target.matches&&e.target.matches("main [data-c]"))inspect(e.target)});
 
 /* ---------- HR Mode ---------- */
@@ -805,21 +1070,48 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-resume]")&&!doc
 function renderText(){const T=TEXT[lang];document.documentElement.lang=lang;document.title=T.title;
  Object.entries(T.static).forEach(([s,v])=>$$(s).forEach(e=>e.textContent=v));
  Object.entries(T.aria).forEach(([s,v])=>$$(s).forEach(e=>e.setAttribute("aria-label",v)));
- $$("#tabs a").forEach(a=>a.textContent=T.tabs[a.dataset.id]);
+ $$("#tabs a").forEach(a=>a.textContent=T.tabs[a.dataset.id]);if(curTab)$("#menulabel").textContent=T.tabs[curTab];
  const lb=$("#langbtn");lb.textContent=T.langBtn;lb.setAttribute("aria-label",T.langAria);
- $("#hname").textContent=`${P.nameTh} (${P.nick})`;$("#hrole").textContent=P.role;$("#hsub").textContent=P.about.join(" ");$("#ctname").textContent=`${P.nameTh} (${P.nick})`;$("#ctrole").textContent=T.candidate;$("#pic").alt=T.picAlt;
+ $("#hname").textContent=`${P.nameTh} (${P.nick})`;$("#hrole").textContent=P.role;$("#hsub").textContent=P.about.join(" ");$("#ctname").textContent=P.nameTh;$("#ctnick").textContent=P.nick;$("#ctrole").textContent=T.candidate;$("#pic").alt=T.picAlt;
  $("#about").innerHTML=`<p>${esc(tr("seeking"))}</p>`;$("#eduname").textContent=P.education.school;
  $("#edulist").innerHTML=[...P.education.rows,[tr("langRow"),P.languages]].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
  $$(".win").forEach((w,i)=>{$(".winbody p",w).textContent=P.projects[i].sub;$("[data-p]",w).textContent=T.open});
  if(lastPrize)showPrize(lastPrize,true);else $("#prize").innerHTML=`<h3>${T.capTitle}</h3><p style="margin-top:9px;color:var(--soft)">${T.capBody}</p>`;
  $("#showall").textContent=$("#allskills").hidden?T.showAll:T.hideAll;
  renderAlbum();renderContact();renderHR();
+ $("#gradelink").textContent=T.transBtn;renderGrades();$$(".ftab").forEach(f=>f.textContent=T.tabs[f.dataset.id]);folders.forEach(x=>setFolder(x,x.classList.contains("open")));
+ $("#stats").innerHTML=[["3.14","GPAX"],[P.projects.length,T.tabs.projects],[P.certificates.length,T.tabs.certificates]].map(([a,b])=>`<div class="stat"><div><b>${a}</b><span>${esc(b)}</span></div></div>`).join("");
+ $("#tiles").innerHTML=["JS","PHP","Python","Swift","Dart","React","Next.js","Flutter","MySQL","Firebase","Figma","Git"].map(x=>`<span>${x}</span>`).join("");
  if(document.body.classList.contains("dev"))inspect(picked)}
 $("#langbtn").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();blip(560);sweep(r.left+r.width/2,r.top+r.height/2,()=>{lang=lang==="th"?"en":"th";store.set("lang",lang);applyContent();renderText();if(!$("#out .me")){out.textContent="";print(tr("welcome"))}});say.classList.remove("on")};
 const tabList=$(".tablist"),tabLinks=$$("#tabs a");let curTab="";
-function spy(){let cur="hero";$$("main section").forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.42)cur=s.id});if(cur===curTab)return;curTab=cur;tabLinks.forEach(a=>{const on=a.dataset.id===cur;a.classList.toggle("on",on);if(on){a.setAttribute("aria-current","location");tabList.scrollTo({left:a.offsetLeft-(tabList.clientWidth-a.offsetWidth)/2,behavior:reduced?"auto":"smooth"})}else a.removeAttribute("aria-current")})}
+const tabsNav=$("#tabs"),menuBtn=$("#menubtn");
+function setMenu(o){tabsNav.classList.toggle("menu-open",o);menuBtn.setAttribute("aria-expanded",o)}
+menuBtn.onclick=()=>{setMenu(!tabsNav.classList.contains("menu-open"));blip(480)};
+tabList.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+document.addEventListener("click",e=>{if(!e.target.closest("#tabs"))setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&tabsNav.classList.contains("menu-open")){setMenu(false);menuBtn.focus()}});
+function spy(){let cur="hero";$$("main section").forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.42)cur=s.id});if(cur===curTab)return;curTab=cur;$("#menulabel").textContent=tr("tabs")[cur];tabLinks.forEach(a=>{const on=a.dataset.id===cur;a.classList.toggle("on",on);if(on){a.setAttribute("aria-current","location");tabList.scrollTo({left:a.offsetLeft-(tabList.clientWidth-a.offsetWidth)/2,behavior:reduced?"auto":"smooth"})}else a.removeAttribute("aria-current")})}
 addEventListener("scroll",spy,{passive:true});
-renderText();spy();drawCard();
+const GRADES=[{"t": 1, "y": 2024, "cr": 23, "gpa": 2.68, "gpax": 2.68, "c": [["Digital Technology Foundation", 3, "B+"], ["Digital Technology Management", 3, "B"], ["Digital Technology Services", 2, "B"], ["Digital Literacy", 2, "C"], ["Use of Application Programs for Learning", 1, "A"], ["Life Skills", 3, "D+"], ["English for Communication 1", 3, "S"], ["English for Communication 2", 3, "S"], ["English for Academic Purposes", 3, "C+"]]}, {"t": 2, "y": 2024, "cr": 18, "gpa": 3.19, "gpax": 2.94, "c": [["Software Development Foundation I", 3, "B+"], ["Software Development Foundation II", 3, "B+"], ["Project in Basic Software Development", 2, "A"], ["Data Science Foundation I", 3, "C"], ["Data Science Foundation II", 3, "B+"], ["Project in Basic Data Science", 2, "A"], ["ASEAN Studies", 2, "C"]]}, {"t": 3, "y": 2024, "cr": 19, "gpa": 2.37, "gpax": 2.74, "c": [["Information System Analysis", 3, "D+"], ["Information System Design", 3, "C+"], ["Project in Information System Analysis and Design", 2, "B"], ["Citizenship", 3, "C"], ["Art Appreciation", 2, "B"], ["Man, Society and Environment", 3, "C"], ["English for Specific Purposes", 3, "B"]]}, {"t": 1, "y": 2025, "cr": 22, "gpa": 3.32, "gpax": 2.91, "c": [["Database Design and Development", 3, "B"], ["Advanced Database Design and Development", 3, "C+"], ["Project in Database Administration", 2, "A"], ["Web User Interface Development", 3, "A"], ["Mobile User Interface Development", 3, "A"], ["Project in User Interface Development", 2, "A"], ["Man, Economy and Development", 3, "C+"], ["English for Careers", 3, "B"]]}, {"t": 2, "y": 2025, "cr": 16, "gpa": 2.91, "gpax": 2.91, "c": [["Structured Programming and Data Structures", 3, "C+"], ["Object-Oriented Programming", 3, "A"], ["Project in Object-Oriented Programming and Data Structures", 2, "A"], ["Software Engineering", 3, "D+"], ["Software Testing", 3, "C+"], ["Project in Software Engineering", 2, "B+"], ["Law in Daily Life", 2, "W"]]}, {"t": 3, "y": 2025, "cr": 20, "gpa": 3.7, "gpax": 3.05, "c": [["Scripting Language Programming", 3, "A"], ["Cross-Platform Application Development with Scripting Language", 3, "C+"], ["Project in Scripting Language Application Development", 2, "A"], ["iOS Application Development", 3, "B+"], ["Advanced iOS Application Development", 3, "A"], ["Project in iOS Application Development", 2, "A"], ["Computer Programming I", 2, "A"], ["Virtual Community", 2, "A"]]}, {"t": 1, "y": 2026, "cr": 13, "gpa": 3.92, "gpax": 3.14, "c": [["English for Business Presentations", 3, "A"], ["Project in Digital Technology I", 3, "A"], ["Digital Technopreneur", 2, "B+"], ["Commercial Goat Farm Management", 3, "A"], ["Discourses and Worldview Change", 2, "A"]]}];
+function renderGrades(){const T=TEXT[lang],last=GRADES.at(-1),tot=GRADES.reduce((a,g)=>a+g.cr,0);
+ $("#grades h2").textContent=T.gh[0];$("#grades .lead").textContent=T.gh[1];
+ $("#gsum").innerHTML=`<div><b>${last.gpax.toFixed(2)}</b><span>GPAX</span></div><div><b>${tot}</b><span>${T.gcredits}</span></div>`;
+ const cl=g=>({A:"a","B+":"b",B:"b","C+":"c",C:"c","D+":"d"}[g]||"");
+ $("#gterms").innerHTML=GRADES.map(g=>`<article class="gterm"><h3>${T.gterm(g.t,g.y)}<span>GPA ${g.gpa.toFixed(2)} · GPAX ${g.gpax.toFixed(2)}</span></h3><table><thead><tr><th scope="col">${T.gcols[0]}</th><th scope="col">${T.gcols[1]}</th><th scope="col">${T.gcols[2]}</th></tr></thead><tbody>${g.c.map(([n,c,r])=>`<tr><td>${esc(n)}</td><td>${c}</td><td><span class="gp ${cl(r)}">${r}</span></td></tr>`).join("")}</tbody></table></article>`).join("");
+ $("#gnote").textContent=T.gnote}
+const folders=$$("main .band");
+function setFolder(sec,open){const was=sec.classList.contains("open");sec.classList.toggle("open",open);$(".ftab",sec).setAttribute("aria-expanded",open);$(".fbody",sec).inert=!open;$(".strip span:nth-child(2)",sec).textContent=open?"WEB DEVELOPER":tr("openHint");
+ if(was!==open){sec.classList.remove("settled");clearTimeout(sec._t);if(open)sec._t=setTimeout(()=>sec.classList.add("settled"),reduced?0:480)}
+ const all=folders.every(x=>x.classList.contains("open")),b=$("#openall");b.textContent=tr(all?"closeAll":"openAll");b.setAttribute("aria-pressed",all)}
+function toggleFolder(sec){const o=!sec.classList.contains("open");setFolder(sec,o);blip(o?520:340);if(o){reveal(sec);if(lines()[sec.id]&&!seen.has(sec.id)){seen.add(sec.id);speak(lines()[sec.id])}}}
+function reveal(sec){setTimeout(()=>sec.scrollIntoView({behavior:reduced?"auto":"smooth"}),reduced?0:470)}
+folders.forEach(x=>{$(".ftab",x).onclick=()=>toggleFolder(x);$(".strip",x).onclick=()=>toggleFolder(x)});
+$("#openall").onclick=()=>{const o=!folders.every(x=>x.classList.contains("open"));folders.forEach(x=>setFolder(x,o));blip(520)};
+function openFromHash(id){const x=document.getElementById(id);if(x&&x.classList.contains("band")&&!x.classList.contains("open")){setFolder(x,true);reveal(x)}}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)openFromHash(a.getAttribute("href").slice(1))},true);
+addEventListener("hashchange",()=>openFromHash(location.hash.slice(1)));
+renderText();openFromHash(location.hash.slice(1));spy();drawCard();
 onScroll();
 </script>
 </body>
