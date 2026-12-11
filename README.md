@@ -3,6 +3,8 @@
 เว็บไซต์ Portfolio ส่วนตัวของ **เมธาวี ไหมทอง (Panda)** นักศึกษา IT ปี 3 มหาวิทยาลัยเทคโนโลยีสุรนารี
 สาย Full-Stack Web และ Mobile Application
 
+### 🌐 ดูเว็บออนไลน์: **<https://metawee200502-coder.github.io/Portfolio/>**
+
 เว็บออกแบบในธีม **"Career File"** ทุกส่วนเป็นแฟ้มเอกสารที่เปิด/ปิดได้ มีมาสคอต "น้องบั๊ก" เดินตามการเลื่อนหน้า
 และมีลูกเล่นให้เล่นในแต่ละส่วน รองรับ **ภาษาไทย / English** และ **โหมดกลางวัน / กลางคืน**
 
@@ -106,9 +108,8 @@ npx http-server . -p 8080
 
 ### Deploy ด้วย GitHub Pages
 
-1. ไปที่ **Settings → Pages** ของ repo
-2. Source เลือก **Deploy from a branch**, branch `main`, โฟลเดอร์ `/ (root)`
-3. รอสักครู่ เว็บจะอยู่ที่ `https://<username>.github.io/Portfolio/`
+เว็บนี้ deploy ด้วย GitHub Pages จาก branch `main` อยู่แล้ว
+แค่ push ขึ้น `main` เว็บที่ <https://metawee200502-coder.github.io/Portfolio/> จะอัปเดตเองภายในไม่กี่นาที
 
 ---
 
