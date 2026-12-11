@@ -1,0 +1,15 @@
+/* ส่วนโปรเจกต์ (หน้าต่างลากได้) */
+/* ---------- Projects ---------- */
+#projects{background:var(--mint)}
+.desk{position:relative;height:680px;margin-top:34px}
+.win{position:absolute;background:var(--paper);border:3px solid var(--line);border-radius:18px;box-shadow:0 9px 0 var(--line);overflow:hidden;display:flex;flex-direction:column;touch-action:auto}
+.winbar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:var(--sky);border-bottom:3px solid var(--line);cursor:grab;user-select:none;touch-action:none}
+.winbar:active{cursor:grabbing}
+.winbar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--line);background:var(--rose)}
+.winbar i:nth-child(2){background:var(--gold)} .winbar i:nth-child(3){background:#58D9A8}
+.winbar code{margin-left:8px;font:400 12.5px var(--code);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.winbody{padding:15px 18px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
+.winbody svg{width:58px;height:58px}
+.winbody h3{font-weight:500;font-size:21px;line-height:1.3}
+.winbody p{font-size:15.5px;color:var(--soft);line-height:1.5}
+.winbody .pill{align-self:flex-start;margin-top:auto;min-height:44px;padding:6px 16px;font-size:15.5px;box-shadow:0 3px 0 var(--line)}

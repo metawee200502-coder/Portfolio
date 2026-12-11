@@ -1,0 +1,32 @@
+/* ปรับเลย์เอาต์ตามขนาดจอ */
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .pgrid,.gacha,.cgrid{grid-template-columns:minmax(0,1fr)}
+  .lanyard{padding-top:44px}.lanyard::before{height:calc(clamp(64px,10vw,116px) + 48px)}.machine{width:min(236px,100%)}
+  .desk{height:auto;display:grid;gap:22px}
+  .win{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;rotate:none!important}
+  .winbar{cursor:default;touch-action:auto}
+  .winbody .pill{margin-top:8px}
+}
+@media (max-width:620px){
+  body{font-size:16.5px}
+  .herotext{grid-template-columns:minmax(0,1fr)}
+  .bigbug{position:absolute;right:12px;top:calc(var(--top) + 104px);width:92px}
+  #hero{padding-top:calc(var(--top) + 204px)}
+  .album{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:13px}
+  .sticker{min-height:232px;padding:13px 8px}
+  .hex{width:74px;height:83px;font-size:11.5px}
+  .sticker b{font-size:14.5px}
+  .dl-l{display:none}
+  #dock button{padding:0 9px;font-size:14px}
+  #hrd .row{grid-template-columns:1fr}
+  #insp{bottom:calc(var(--bottom) + 74px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #loader{display:none}
+}
+@media print{
+  #walk,#lamp,#dock,#insp,#loader,#toast,#tabs,.hidden-bug{display:none!important}
+}

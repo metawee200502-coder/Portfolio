@@ -1,0 +1,27 @@
+/* ส่วนสกิล (ตู้กาชา) */
+/* ---------- Skills ---------- */
+#skills{background:var(--butter)}
+.gacha{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:clamp(26px,5vw,64px);align-items:center;margin-top:34px}
+.machine{position:relative;width:min(300px,100%);margin:auto}
+.dome{position:relative;aspect-ratio:1;border:3px solid var(--line);border-radius:50%;background:radial-gradient(circle at 30% 26%,#ffffffcc 0 14%,#E4F2FF88 15% 100%);overflow:hidden;z-index:1}
+.ball{position:absolute;width:29%;aspect-ratio:1;border-radius:50%;border:2.5px solid var(--line);background:linear-gradient(var(--c) 0 50%,#fff 50%)}
+.shake .ball{animation:rattle .34s ease-in-out 2}
+.ball:nth-child(even){animation-direction:reverse!important}
+@keyframes rattle{25%{transform:translate(9px,-13px) rotate(50deg)}75%{transform:translate(-11px,7px) rotate(-40deg)}}
+.base{position:relative;margin-top:-34px;height:158px;background:var(--rose);border:3px solid var(--line);border-radius:24px 24px 30px 30px;box-shadow:0 9px 0 var(--line)}
+#crank{position:absolute;left:24px;top:48px;width:80px;height:80px;border-radius:50%;border:3px solid var(--line);background:var(--gold);padding:0;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+#crank::after{content:"";position:absolute;left:32px;top:6px;width:10px;height:62px;border-radius:9px;background:#2A1A55}
+.chute{position:absolute;right:22px;top:48px;width:96px;height:80px;background:#8D7CC9;border-radius:18px;overflow:hidden}
+#cap{position:absolute;left:24px;top:-52px;width:48px;height:48px;border-radius:50%;border:2.5px solid #120B2E;background:linear-gradient(var(--c,#FF7B33) 0 50%,#fff 50%)}
+#cap.fall{animation:fall .55s cubic-bezier(.3,1.5,.6,1) forwards}
+@keyframes fall{to{transform:translateY(68px) rotate(380deg)}}
+.prize{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:22px 24px;min-height:208px;box-shadow:0 9px 0 var(--line)}
+.prize h3{font-weight:500;font-size:24px}
+.prize .chips{margin-top:12px}
+.prize.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.86) rotate(-2deg)}}
+.prizectl{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+#allskills{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px;margin-top:34px}
+#allskills[hidden]{display:none}
+#allskills>div{background:var(--paper);border:2.5px solid var(--line);border-radius:20px;padding:14px 16px}
+#allskills h3{font-weight:500;font-size:18px;margin-bottom:8px}
